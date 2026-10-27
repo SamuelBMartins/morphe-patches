@@ -7,6 +7,12 @@ java_bin="$(mise where java)/bin"
 android_jar="$sdk/platforms/android-36/android.jar"
 build_tools="$sdk/build-tools/37.0.0"
 out=build-local/bank-wir
+clone=false
+case "${1:-}" in
+    "") ;;
+    --clone) clone=true; out=build-local/bank-wir-test ;;
+    *) echo "Usage: bash scripts/build-bank-wir.sh [--clone]" >&2; exit 1 ;;
+esac
 extension=extensions/extension/src/main/java/app/template/extension/bankwir
 mkdir -p "$out/extension-classes" "$out/extension-dex" "$out/resources/extensions" "$out/patch-classes" "$out/backup-tool"
 
@@ -23,12 +29,28 @@ JAVA_HOME="${java_bin%/bin}" "$build_tools/d8" --min-api 32 --lib "$android_jar"
 cp "$out/extension-dex/classes.dex" "$out/resources/extensions/extension.mpe"
 
 JAVA_HOME="${java_bin%/bin}" kotlinc -jvm-target 11 -classpath tools/morphe-desktop.jar \
-    -d "$out/patch-classes" patches/src/main/kotlin/app/template/patches/bankwir/EncryptedTotpExportPatch.kt
+    -d "$out/patch-classes" patches/src/main/kotlin/app/template/patches/bankwir/*.kt
 "$java_bin/jar" --create --file "$out/bank-wir.mpp" -C "$out/patch-classes" . -C "$out/resources" .
 "$java_bin/java" -jar tools/morphe-desktop.jar list-patches --patches="$out/bank-wir.mpp" --with-packages
 
-"$java_bin/java" -jar tools/morphe-desktop.jar patch extracted-apks/bank-wir/base.apk \
+rename_args=()
+input=extracted-apks/bank-wir/base.apk
+if "$clone"; then
+    rename_args=(--enable="Rename Bank WIR for testing")
+    input="$out/input.apkm"
+    # Let Morphe merge the config splits before renaming the complete app.
+    python3 - "$input" <<'PY'
+import sys
+from pathlib import Path
+from zipfile import ZipFile, ZIP_STORED
+with ZipFile(sys.argv[1], 'w', ZIP_STORED) as archive:
+    for apk in sorted(Path('extracted-apks/bank-wir').glob('*.apk')):
+        archive.write(apk, apk.name)
+PY
+fi
+"$java_bin/java" -jar tools/morphe-desktop.jar patch "$input" \
     --patches="$out/bank-wir.mpp" --exclusive --enable="Export encrypted TOTP backup" \
+    "${rename_args[@]}" \
     --bytecode-mode=FULL --unsigned --out="$out/base-unsigned.apk" \
     --temporary-files-path="$out/tmp" --result-file="$out/patch-result.json"
 
@@ -39,14 +61,21 @@ if [ ! -f "$out/signing.p12" ]; then
         -validity 3650 -dname "CN=Local Bank WIR Backup Patch"
 fi
 mkdir -p "$out/apks"
-for original in extracted-apks/bank-wir/*.apk; do
+sources=(extracted-apks/bank-wir/*.apk)
+if "$clone"; then sources=(extracted-apks/bank-wir/base.apk); fi
+for original in "${sources[@]}"; do
     name=$(basename "$original")
     source="$original"
-    if [ "$name" = base.apk ]; then source="$out/base-unsigned.apk"; fi
+    if [ "$name" = base.apk ]; then
+        source="$out/base-unsigned.apk"
+    fi
     "$build_tools/zipalign" -P 16 -f 4 "$source" "$out/aligned.apk"
     JAVA_HOME="${java_bin%/bin}" "$build_tools/apksigner" sign --ks "$out/signing.p12" \
         --ks-key-alias bank-wir-local --ks-pass pass:changeit --key-pass pass:changeit \
         --out "$out/apks/$name" "$out/aligned.apk"
     JAVA_HOME="${java_bin%/bin}" "$build_tools/apksigner" verify "$out/apks/$name"
 done
+if "$clone"; then
+    python3 scripts/check-bank-wir-clone.py "$build_tools/aapt" "$out/apks/base.apk"
+fi
 echo "Patched and signed APK set: $out/apks/"

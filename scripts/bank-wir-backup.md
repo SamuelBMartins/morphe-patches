@@ -12,6 +12,27 @@ signs the patched base and its four original split APKs with one local certifica
 Outputs are in `build-local/bank-wir/`. The generated signing key is for local
 installation only; its password is not the backup password.
 
+## Install alongside the original
+
+Build with the optional **Rename Bank WIR for testing** patch:
+
+```sh
+bash scripts/build-bank-wir.sh --clone
+adb install build-local/bank-wir-test/apks/base.apk
+```
+
+This produces **Bank WIR Test**, package `ch.wir.ebanking.morphetest`. Its package,
+provider authorities, private receiver permission, and resource package names are
+renamed after Morphe merges the base and config splits into one APK. It has separate
+app data and does not require removing the original. The encrypted export patch is
+also included.
+
+The test app needs its own normal enrollment. Bank WIR may reject the changed
+package/signature, and registering a device may affect existing enrollments
+depending on the bank's policy. External links retain the original URL schemes and
+domains; they may open the original app or show an app chooser. Integrity checks
+and bank authentication rules are not changed.
+
 ## Install and export
 
 The original app and this build have different signing certificates. Android will
