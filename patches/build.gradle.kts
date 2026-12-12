@@ -22,18 +22,18 @@ dependencies {
     patchListGeneratorClasspath(libs.gson)
 }
 
+val patchJar = tasks.named<Jar>("jar")
+
 tasks {
     register<JavaExec>("generatePatchesList") {
         description = "Build patch with patch list"
 
-        dependsOn(build)
+        dependsOn("buildAndroid")
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
         mainClass.set("util.PatchListGeneratorKt")
-    }
-
-    // Used by gradle-semantic-release-plugin.
-    publish {
-        dependsOn("generatePatchesList")
+        doFirst {
+            args = listOf(patchJar.get().archiveFile.get().asFile.absolutePath)
+        }
     }
 }

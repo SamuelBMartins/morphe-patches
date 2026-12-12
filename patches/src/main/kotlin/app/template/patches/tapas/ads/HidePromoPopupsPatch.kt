@@ -2,11 +2,11 @@ package app.template.patches.tapas.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.template.patches.shared.Constants.COMPATIBILITY_TAPAS
 
 @Suppress("unused")
-val hidePromoPopupsPatch = bytecodePatch(
+val hidePromoPopupsPatch = patch(
     name = "Hide promo popups",
     description = "Hides the full screen promo popups shown on the home tab, " +
             "including the \"Free Ink offer\" popup, " +

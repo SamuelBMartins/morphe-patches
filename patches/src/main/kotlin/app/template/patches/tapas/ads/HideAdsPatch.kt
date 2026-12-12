@@ -1,11 +1,11 @@
 package app.template.patches.tapas.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.template.patches.shared.Constants.COMPATIBILITY_TAPAS
 
 @Suppress("unused")
-val hideAdsPatch = bytecodePatch(
+val hideAdsPatch = patch(
     name = "Hide ads",
     description = "Hides banner ads in the episode viewer, comments and series pages, " +
             "and hides Tapas' own in-house promo ads.",

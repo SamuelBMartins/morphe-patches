@@ -36,6 +36,32 @@
       "options": []
     },
     {
+      "name": "Export encrypted TOTP backup",
+      "description": "Offers a password-encrypted offline authenticator backup when displaying a passcode.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ch.wir.ebanking",
+          "name": "Bank WIR",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.25.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide ads",
       "description": "Hides banner ads in the episode viewer, comments and series pages, and hides Tapas' own in-house promo ads.",
       "default": true,
@@ -231,6 +257,32 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Rename Bank WIR for testing",
+      "description": "Changes the package to ch.wir.ebanking.morphetest and the label to Bank WIR Test for a separate installation.",
+      "default": false,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "ch.wir.ebanking",
+          "name": "Bank WIR",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": "1.25.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
               "description": null
             }
           ]

@@ -2,14 +2,15 @@ package app.template.patches.bankwir
 
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.document
 import org.w3c.dom.Element
 
 private const val ORIGINAL_PACKAGE = "ch.wir.ebanking"
 private const val TEST_PACKAGE = "ch.wir.ebanking.morphetest"
 
 @Suppress("unused")
-val renameAppPatch = resourcePatch(
+val renameAppPatch = patch(
     name = "Rename Bank WIR for testing",
     description = "Changes the package to ch.wir.ebanking.morphetest and the label to Bank WIR Test for a separate installation.",
     default = false,

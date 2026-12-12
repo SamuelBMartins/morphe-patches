@@ -2,7 +2,7 @@ package app.template.patches.tapas.startup
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.template.patches.shared.Constants.COMPATIBILITY_TAPAS
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -14,7 +14,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 private const val SUBSCRIBED_ACTION_NAME = "action_to_library_subscribed"
 
 @Suppress("unused")
-val openLibrarySubscribedOnStartupPatch = bytecodePatch(
+val openLibrarySubscribedOnStartupPatch = patch(
     name = "Open Library on startup",
     description = "Opens the Library tab on its Subscribed list at startup, " +
             "instead of the Home tab. " +

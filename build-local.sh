@@ -2,17 +2,10 @@
 #
 # Builds the patch bundle without Gradle.
 #
-# The Gradle build (./gradlew buildAndroid) resolves the app.morphe.patches plugin and the
-# morphe-patcher library from GitHub Packages, which requires a personal access token with
-# read:packages in ~/.gradle/gradle.properties (gpr.user / gpr.key). This script exists for
-# machines without that token: it compiles against the patcher classes already bundled inside
-# the locally installed morphe-desktop jar instead.
-#
-# The resulting .mpp mirrors the layout of an official release: the JVM .class files are what
-# morphe-desktop loads, and the root classes.dex is what the Android Morphe Manager loads.
-#
-# Prefer the Gradle build once a token is available; it is the supported path and also builds
-# the extensions module, which this script does not.
+# This fallback compiles against the patcher bundled in the installed morphe-desktop JAR.
+# Use ./gradlew :patches:buildAndroid for the pinned dependencies, patch-class index and
+# bundled extension. The Gradle build resolves public dependencies without a GitHub token.
+# This fallback does not build or bundle extensions.
 
 set -euo pipefail
 

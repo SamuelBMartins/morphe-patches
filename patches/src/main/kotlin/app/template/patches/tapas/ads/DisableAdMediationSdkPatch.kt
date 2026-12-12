@@ -1,11 +1,11 @@
 package app.template.patches.tapas.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.template.patches.shared.Constants.COMPATIBILITY_TAPAS
 
 @Suppress("unused")
-val disableAdMediationSdkPatch = bytecodePatch(
+val disableAdMediationSdkPatch = patch(
     name = "Disable ad mediation SDK",
     description = "Prevents the Unity LevelPlay, AppLovin, ironSource, Vungle and Tapjoy SDKs " +
             "from starting up, which also stops their tracking. " +

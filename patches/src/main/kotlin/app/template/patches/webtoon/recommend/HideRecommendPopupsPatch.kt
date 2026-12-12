@@ -2,13 +2,13 @@ package app.template.patches.webtoon.recommend
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.template.patches.shared.Constants.COMPATIBILITY_WEBTOON
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 @Suppress("unused")
-val hideRecommendPopupsPatch = bytecodePatch(
+val hideRecommendPopupsPatch = patch(
     name = "Hide recommend popups",
     description = "Hides the popup suggesting other series that is shown after " +
             "the last episode of a series, in both the comic and the short drama viewer. " +

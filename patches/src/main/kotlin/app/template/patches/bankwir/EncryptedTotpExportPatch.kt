@@ -3,12 +3,13 @@ package app.template.patches.bankwir
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.mutableClassDefBy
 
 private const val EXPORT = "Lapp/template/extension/bankwir/EncryptedTotpExport;"
 
 @Suppress("unused")
-val encryptedTotpExportPatch = bytecodePatch(
+val encryptedTotpExportPatch = patch(
     name = "Export encrypted TOTP backup",
     description = "Offers a password-encrypted offline authenticator backup when displaying a passcode.",
     default = false,

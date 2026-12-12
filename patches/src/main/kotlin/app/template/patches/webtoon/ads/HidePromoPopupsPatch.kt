@@ -2,11 +2,11 @@ package app.template.patches.webtoon.ads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.template.patches.shared.Constants.COMPATIBILITY_WEBTOON
 
 @Suppress("unused")
-val hidePromoPopupsPatch = bytecodePatch(
+val hidePromoPopupsPatch = patch(
     name = "Hide promo popups",
     description = "Hides the full screen promotion popups, " +
             "both the ones shown when the Home tab opens and the ones that appear " +
