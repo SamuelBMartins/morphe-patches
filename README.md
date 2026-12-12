@@ -1,12 +1,10 @@
-# 👋🧩 Morphe Patches template
+# 👋🧩 Smarty Patches
 
-Template repository for Morphe Patches.
+Custom patches for Morphe.
 
 ## ❓ About
 
 Patches for apps I like.
-
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
 
 ### How to use these patches
 
@@ -65,4 +63,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Smarty Patches are licensed under the [GNU General Public License v3.0](LICENSE)
