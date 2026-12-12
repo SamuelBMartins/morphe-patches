@@ -10,7 +10,7 @@ Its splash check is inlined, display ads use suspend loaders, and the promotion
 intent helper is inlined into its callers. The new fingerprints use source
 filenames, signatures and string literals. Subscribed navigation reads the field
 initialized for `MY_FAVORITES`, rather than assuming a field name.
-The older implementations are retained for 3.9.11.
+Only version 26.121.2 is supported.
 
 Build the patch bundle with `./build-local.sh`. To reproduce the full-bundle check
 from the extracted APKM:
@@ -26,7 +26,8 @@ MORPHE_DATA_DIR="$PWD/build-local/morphe-data" morphe-desktop patch \
 ```
 
 All four WEBTOON patches pass fingerprint uniqueness validation and APK rebuilding
-for both 26.121.2 and the original unpatched 3.9.11 base APK. Inspection of the new
+for 26.121.2. A compatibility check confirms all four patches are skipped for the
+unsupported 3.9.11 release. Inspection of the new
 DEX confirms both startup branches select the Subscribed field and the promotion
 factory returns null. No patched app was installed on the phone; UI behavior,
 rewarded ads and notification/deep-link navigation still need runtime testing.

@@ -43,20 +43,9 @@ object Constants {
         // WEBTOON brand green, matching the launcher icon.
         appIconColor = 0x00DC64,
         targets = listOf(
-            // Latest target, and expected to keep working with future releases because the
-            // fingerprints use strings, source filenames and method signatures.
-            AppTarget(
-                version = null,
-                isExperimental = true,
-            ),
-            // Confirmed working.
             AppTarget(
                 version = "26.121.2",
                 minSdk = 32,
-            ),
-            AppTarget(
-                version = "3.9.11",
-                minSdk = 28,
             ),
         ),
     )

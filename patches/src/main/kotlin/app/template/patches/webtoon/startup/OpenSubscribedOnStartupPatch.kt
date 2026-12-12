@@ -12,16 +12,6 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.Opcode
 
-/**
- * The Subscribed list of the MY tab. The app calls it `MY_FAVORITES` internally, and its tab name
- * is `favorites`, which is the value the `sub_tab` extra of a deep link carries.
- *
- * The older release keeps this field name. Newer releases rename the enum and its entries,
- * so the patch reads the corresponding field from the initializer's serialized tab name.
- */
-private const val SUBSCRIBED_SUB_TAB = "Lcom/naver/linewebtoon/main/MainTab\$SubTab;->" +
-        "MY_FAVORITES:Lcom/naver/linewebtoon/main/MainTab\$SubTab;"
-
 @Suppress("unused")
 val openSubscribedOnStartupPatch = bytecodePatch(
     name = "Open Subscribed on startup",
@@ -35,16 +25,11 @@ val openSubscribedOnStartupPatch = bytecodePatch(
     compatibleWith(COMPATIBILITY_WEBTOON)
 
     execute {
-        val modern = classDefByOrNull("Lcom/naver/linewebtoon/main/MainTab\$SubTab;") == null
-        val subscribedTab = if (modern) {
-            SubscribedTabInitializerFingerprint.let { fingerprint ->
-                fingerprint.method.getInstruction<ReferenceInstruction>(
-                    fingerprint.instructionMatches[1].index,
-                ).reference as FieldReference
-            }.toString()
-        } else SUBSCRIBED_SUB_TAB
-        val buildIntent = if (modern) ModernBuildMainScreenIntentFingerprint else BuildMainScreenIntentFingerprint
-        val resolveTab = if (modern) ModernResolveLaunchSubTabFingerprint else ResolveLaunchSubTabFingerprint
+        val subscribedTab = SubscribedTabInitializerFingerprint.let { fingerprint ->
+            fingerprint.method.getInstruction<ReferenceInstruction>(
+                fingerprint.instructionMatches[1].index,
+            ).reference as FieldReference
+        }
 
         // Rather than driving the tab bar directly, the sub tab the app asks for itself is changed
         // in the two places that pick one, so the rest of the startup path is the one the app
@@ -61,19 +46,17 @@ val openSubscribedOnStartupPatch = bytecodePatch(
         // Only the target that opens the main screen is rewritten. Every other target the
         // navigator builds an intent for, which is what a link or a notification pointing at a
         // title or an episode resolves to, is left alone.
-        buildIntent.let { fingerprint ->
-            val index = if (modern) {
-                // The churn-care extra immediately follows the main-screen intent factory.
-                // Limit the search to that branch, preserving explicit tab navigation elsewhere.
-                val instructions = fingerprint.method.implementation!!.instructions.toList()
-                val extraIndex = fingerprint.instructionMatches.single().index
-                val callIndex = (extraIndex - 1 downTo 0).first { i ->
-                    val ref = (instructions[i] as? ReferenceInstruction)?.reference as? MethodReference
-                    ref?.returnType == "Landroid/content/Intent;" &&
-                        ref.parameterTypes.firstOrNull()?.toString() == "Landroid/content/Context;"
-                }
-                (callIndex - 1 downTo 0).first { instructions[it].opcode == Opcode.SGET_OBJECT }
-            } else fingerprint.instructionMatches[1].index
+        BuildMainScreenIntentFingerprint.let { fingerprint ->
+            // The churn-care extra immediately follows the main-screen intent factory.
+            // Limit the search to that branch, preserving explicit tab navigation elsewhere.
+            val instructions = fingerprint.method.implementation!!.instructions.toList()
+            val extraIndex = fingerprint.instructionMatches.single().index
+            val callIndex = (extraIndex - 1 downTo 0).first { i ->
+                val ref = (instructions[i] as? ReferenceInstruction)?.reference as? MethodReference
+                ref?.returnType == "Landroid/content/Intent;" &&
+                    ref.parameterTypes.firstOrNull()?.toString() == "Landroid/content/Context;"
+            }
+            val index = (callIndex - 1 downTo 0).first { instructions[it].opcode == Opcode.SGET_OBJECT }
 
             // Writing the register the Home tab was read into keeps the call that follows, and
             // the flags that are set on the intent afterwards, unchanged.
@@ -92,7 +75,7 @@ val openSubscribedOnStartupPatch = bytecodePatch(
         // or a link that targets a specific tab still wins. That branch is not reached when there
         // is a saved instance state either, which leaves the restored tab alone after a rotation
         // or a process restart.
-        resolveTab.let { fingerprint ->
+        ResolveLaunchSubTabFingerprint.let { fingerprint ->
             // The call that reads the default sub tab, followed by the register it is read into.
             val fallbackIndex = fingerprint.instructionMatches[2].index
             val register = fingerprint.method.getInstruction<OneRegisterInstruction>(

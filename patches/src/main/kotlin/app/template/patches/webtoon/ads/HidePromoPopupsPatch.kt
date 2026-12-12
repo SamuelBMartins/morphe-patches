@@ -21,16 +21,13 @@ val hidePromoPopupsPatch = bytecodePatch(
         // Never build an intent for the promotion web popup, so it can neither be queued behind
         // the Home tab nor launched over whatever is on screen.
         //
-        // Null is what this factory already returns for a promotion without a URL, and both
-        // callers check for it: the one that launches the popup directly returns early, and the
+        // Both promotion callers already handle absent intents for a promotion without a URL.
+        // The one that launches the popup directly returns early, and the
         // one that builds the Home popup queue leaves the entry out of the list. The queue
         // therefore stays consistent and keeps advancing through its remaining entries.
         //
         // v0 is written before it is next read, so it is free here.
-        val promotionIntent = if (classDefByOrNull(
-            "Lcom/naver/linewebtoon/feature/promotion/impl/PromotionManagerImpl;",
-        ) != null) CreateInAppPromotionIntentFingerprint else ModernPromotionIntentFingerprint
-        promotionIntent.method.addInstructions(
+        PromotionIntentFingerprint.method.addInstructions(
             0,
             """
                 const/4 v0, 0x0
