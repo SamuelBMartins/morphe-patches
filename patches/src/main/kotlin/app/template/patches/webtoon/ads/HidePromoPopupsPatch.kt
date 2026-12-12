@@ -27,7 +27,10 @@ val hidePromoPopupsPatch = bytecodePatch(
         // therefore stays consistent and keeps advancing through its remaining entries.
         //
         // v0 is written before it is next read, so it is free here.
-        CreateInAppPromotionIntentFingerprint.method.addInstructions(
+        val promotionIntent = if (classDefByOrNull(
+            "Lcom/naver/linewebtoon/feature/promotion/impl/PromotionManagerImpl;",
+        ) != null) CreateInAppPromotionIntentFingerprint else ModernPromotionIntentFingerprint
+        promotionIntent.method.addInstructions(
             0,
             """
                 const/4 v0, 0x0

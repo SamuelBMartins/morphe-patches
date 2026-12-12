@@ -33,14 +33,8 @@ object Constants {
     )
 
     /**
-     * WEBTOON ships as a split bundle (base + per-abi splits), so APKM is the file type users
-     * should supply. The APKM variants are split by architecture pair rather than by dpi,
-     * because the app ships nodpi resources.
-     *
-     * No [app.morphe.patcher.patch.SupportedAbi] version code restriction is declared, because
-     * only the arm64-v8a + armeabi-v7a variant was inspected and the remaining variants may
-     * carry their own version codes. Matching on the version name alone is the permissive
-     * choice, and the patches themselves are architecture independent.
+     * WEBTOON ships as a split bundle, so supply APKM with the base and config splits.
+     * Patches are architecture independent; version codes can vary by bundle variant.
      */
     val COMPATIBILITY_WEBTOON = Compatibility(
         name = "WEBTOON",
@@ -50,14 +44,19 @@ object Constants {
         appIconColor = 0x00DC64,
         targets = listOf(
             // Latest target, and expected to keep working with future releases because the
-            // fingerprints anchor on the app's own unobfuscated class names.
+            // fingerprints use strings, source filenames and method signatures.
             AppTarget(
                 version = null,
                 isExperimental = true,
             ),
             // Confirmed working.
             AppTarget(
+                version = "26.121.2",
+                minSdk = 32,
+            ),
+            AppTarget(
                 version = "3.9.11",
+                minSdk = 28,
             ),
         ),
     )

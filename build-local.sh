@@ -39,7 +39,7 @@ mkdir -p "$OUT_DIR/classes" "$OUT_DIR/dex"
 echo "==> Compiling patches"
 # The util/ sources are Gradle-only helpers that generate the patch list, so they are skipped.
 mapfile -t sources < <(find patches/src/main/kotlin/app -name '*.kt')
-mise exec -- kotlinc -classpath "$PATCHER_JAR" -d "$OUT_DIR/classes" "${sources[@]}"
+mise exec -- kotlinc -jvm-target 11 -classpath "$PATCHER_JAR" -d "$OUT_DIR/classes" "${sources[@]}"
 
 echo "==> Dexing patches"
 mapfile -t classes < <(find "$OUT_DIR/classes" -name '*.class')
@@ -55,4 +55,5 @@ mise exec -- jar --create --file "$MPP" \
     -C "$OUT_DIR/classes" . \
     -C "$OUT_DIR/dex" classes.dex
 
-morphe-desktop list-patches --patches="$MPP" --with-packages
+MORPHE_DATA_DIR="${MORPHE_DATA_DIR:-$PWD/$OUT_DIR/morphe-data}" \
+    morphe-desktop list-patches --patches="$MPP" --with-packages

@@ -90,10 +90,17 @@
               "description": null
             },
             {
+              "version": "26.121.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "3.9.11",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -156,10 +163,17 @@
               "description": null
             },
             {
+              "version": "26.121.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "3.9.11",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -189,10 +203,17 @@
               "description": null
             },
             {
+              "version": "26.121.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "3.9.11",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
@@ -255,10 +276,17 @@
               "description": null
             },
             {
+              "version": "26.121.2",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
               "version": "3.9.11",
               "versionCodes": null,
               "isExperimental": false,
-              "minSdk": null,
+              "minSdk": 28,
               "description": null
             }
           ]
