@@ -1,3 +1,16 @@
+## [1.0.0-dev.3](https://github.com/SamuelBMartins/morphe-patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-12)
+
+* update dependencies and migrate to Morphe Patcher 2.9 ([beeb327](https://github.com/SamuelBMartins/morphe-patches/commit/beeb3270859862825436ab795be832bcfa182c32))
+
+### 🐛 Bug Fixes
+
+* **WEBTOON:** support version 26.121.2 ([53f2940](https://github.com/SamuelBMartins/morphe-patches/commit/53f2940b7fecf0a7620566ee273f16f75ea8094b))
+
+### ✨ New Features
+
+* **bankwir:** add app rename patch for side-by-side testing ([4cebc42](https://github.com/SamuelBMartins/morphe-patches/commit/4cebc428cc243e0d4d283161071f050c55513208))
+* **bankwir:** add encrypted TOTP backup export ([ebecf09](https://github.com/SamuelBMartins/morphe-patches/commit/ebecf09687d6a22d513b995fde4cbe92a9f266a9))
+
 ## [1.0.0-dev.2](https://github.com/SamuelBMartins/morphe-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-08-28)
 
 ### ✨ New Features
